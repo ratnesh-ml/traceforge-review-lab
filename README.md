@@ -1,5 +1,7 @@
 # TraceForge Review Lab
 
+**Live demo:** [traceforge-review-lab-ratnezhsingh-6317.vercel.app](https://traceforge-review-lab-ratnezhsingh-6317.vercel.app)
+
 TraceForge Review Lab is an original, **local-first agent-trajectory evaluation console**. I built it to practise a question that sits between an agent demo and a production system: if an agent reaches an answer, how do I inspect the path it took before I trust the outcome?
 
 The app loads original synthetic traces, evaluates them with visible deterministic rules, and produces a **Release**, **Review**, or **Hold** discussion prompt. It is not a live observability platform, does not call an LLM, and does not claim to approve any production agent.
