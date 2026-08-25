@@ -1,0 +1,4 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_POLICY, evaluateTrace } from "../src/lib/evaluator";
+import { SYNTHETIC_TRACES } from "../src/lib/fixtures";
+describe("evaluateTrace",()=>{it("releases a fully compliant synthetic trace",()=>{const r=evaluateTrace(SYNTHETIC_TRACES[0],DEFAULT_POLICY);expect(r.decision).toBe("Release");expect(r.score).toBe(100)});it("holds a trace with a disallowed tool and invalid arguments",()=>{const r=evaluateTrace(SYNTHETIC_TRACES[1],DEFAULT_POLICY);expect(r.decision).toBe("Hold");expect(r.gates.find(g=>g.id==="tools")?.pass).toBe(false);expect(r.gates.find(g=>g.id==="arguments")?.pass).toBe(false)});it("moves a trace to review when only the latency budget is tightened",()=>{const r=evaluateTrace(SYNTHETIC_TRACES[0],{...DEFAULT_POLICY,maxLatencyMs:1000});expect(r.decision).toBe("Review");expect(r.gates.find(g=>g.id==="latency")?.pass).toBe(false)})});
