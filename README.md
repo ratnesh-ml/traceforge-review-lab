@@ -36,6 +36,10 @@ pnpm build
 
 All bundled traces are original synthetic fixtures. The evaluator is intentionally small and deterministic: it checks only the fields in its typed schema. It does **not** judge natural-language truthfulness, retrieve external evidence, monitor an agent, ingest production telemetry, store credentials, or authorize a release.
 
+## Contributing
+
+Small, reproducible improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), run `pnpm check && pnpm test && pnpm build`, and keep proposed traces synthetic and free of secrets or customer data.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

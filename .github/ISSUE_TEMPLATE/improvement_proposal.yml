@@ -1,0 +1,24 @@
+name: Focused improvement proposal
+description: Propose a small, inspectable improvement that respects TraceForge’s deterministic local-first scope.
+title: "proposal: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the current limitation?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and evidence
+      description: Name the file or test you expect to change and how the behavior could be checked.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Scope check
+      options:
+        - label: This proposal does not add production telemetry, secrets, customer data, LLM calls, or automatic release approval.
+          required: true
